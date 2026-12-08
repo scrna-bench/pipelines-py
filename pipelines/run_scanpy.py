@@ -11,15 +11,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 import scanpy as sc  # noqa: E402
+from obkit.logger import init_logger, phase  # noqa: E402
 
 import arguments  # noqa: E402
 from data import n_cluster_target, qc_thresholds  # noqa: E402
 from search import binary_search  # noqa: E402
-from timing import init, phase  # noqa: E402
 from writers import clustering_info, write_outputs  # noqa: E402
 
 args = arguments.parse()
-init(args.outputs["methods_events"])
+init_logger(file=args.outputs["methods_events"])
 sc.settings.verbosity = 3
 
 with phase("load"):
@@ -64,13 +64,11 @@ with phase("umap"):
     sc.pp.neighbors(adata, n_neighbors=args.n_neig, n_pcs=args.n_comp)
     sc.tl.umap(adata)
 
-with phase("louvain") as attrs:
+with phase("louvain"):
     _, louvain_res, louvain_runs = binary_search(adata, n_cluster, sc.tl.louvain)
-    attrs.update(resolution=louvain_res, num_runs=louvain_runs)
 
-with phase("leiden") as attrs:
+with phase("leiden"):
     _, leiden_res, leiden_runs = binary_search(adata, n_cluster, sc.tl.leiden)
-    attrs.update(resolution=leiden_res, num_runs=leiden_runs)
 
 with phase("write"):
     write_outputs(

@@ -13,10 +13,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 import polars as pl  # noqa: E402
 from brisc import SingleCell  # noqa: E402
+from obkit.logger import init_logger, phase  # noqa: E402
 
 import arguments  # noqa: E402
 from data import n_cluster_target, qc_thresholds  # noqa: E402
-from timing import init, phase  # noqa: E402
 from writers import clustering_info, write_outputs  # noqa: E402
 
 
@@ -53,7 +53,7 @@ def leiden_to_target(sc, n_target, max_runs=50, max_resolution=100.0):
 
 
 args = arguments.parse()
-init(args.outputs["methods_events"])
+init_logger(file=args.outputs["methods_events"])
 
 with phase("load"):
     sc = SingleCell(args.data_h5ad)
@@ -96,9 +96,8 @@ with phase("neighbors"):
 with phase("umap"):
     sc = sc.umap()
 
-with phase("leiden") as attrs:
+with phase("leiden"):
     sc, leiden_res, leiden_runs = leiden_to_target(sc, n_cluster)
-    attrs.update(resolution=leiden_res, num_runs=leiden_runs)
 
 with phase("write"):
     hvgs = sc.var.filter(pl.col("highly_variable")).sort("highly_variable_rank")
