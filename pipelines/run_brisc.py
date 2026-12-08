@@ -30,7 +30,8 @@ def leiden_to_target(sc, n_target, max_runs=50, max_resolution=100.0):
     def run(res):
         nonlocal runs, best
         runs += 1
-        out = sc.cluster(resolution=res, cluster_column="leiden", overwrite=True)
+        with phase("leiden_run"):
+            out = sc.cluster(resolution=res, cluster_column="leiden", overwrite=True)
         k = out.obs["leiden"].drop_nulls().n_unique()
         diff = abs(k - n_target)
         if best is None or diff < best[0]:
