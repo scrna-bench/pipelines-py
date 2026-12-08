@@ -12,13 +12,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 import scanpy as sc  # noqa: E402
 
-import cli  # noqa: E402
+import arguments  # noqa: E402
 from data import n_cluster_target, qc_thresholds  # noqa: E402
 from search import binary_search  # noqa: E402
 from timing import init, phase  # noqa: E402
 from writers import clustering_info, write_outputs  # noqa: E402
 
-args = cli.parse(cli.parser("scanpy pipeline"))
+args = arguments.parse()
 init(args.outputs["methods_events"])
 sc.settings.verbosity = 3
 

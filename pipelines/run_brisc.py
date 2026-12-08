@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 import polars as pl  # noqa: E402
 from brisc import SingleCell  # noqa: E402
 
-import cli  # noqa: E402
+import arguments  # noqa: E402
 from data import n_cluster_target, qc_thresholds  # noqa: E402
 from timing import init, phase  # noqa: E402
 from writers import clustering_info, write_outputs  # noqa: E402
@@ -52,7 +52,7 @@ def leiden_to_target(sc, n_target, max_runs=50, max_resolution=100.0):
     return best[1], best[2], runs
 
 
-args = cli.parse(cli.parser("brisc pipeline"))
+args = arguments.parse()
 init(args.outputs["methods_events"])
 
 with phase("load"):
