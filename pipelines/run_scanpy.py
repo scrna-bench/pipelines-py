@@ -60,8 +60,10 @@ with phase("pca"):
 with phase("t_sne"):
     sc.tl.tsne(adata)
 
-with phase("umap"):
+with phase("neighbors"):
     sc.pp.neighbors(adata, n_neighbors=args.n_neig, n_pcs=args.n_comp)
+
+with phase("umap"):
     sc.tl.umap(adata)
 
 with phase("louvain"):

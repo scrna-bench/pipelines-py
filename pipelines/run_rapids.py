@@ -72,8 +72,10 @@ with phase("pca"):
 with phase("t_sne"):
     rsc.tl.tsne(adata, n_pcs=args.n_comp)
 
-with phase("umap"):
+with phase("neighbors"):
     rsc.pp.neighbors(adata, n_neighbors=args.n_neig, n_pcs=args.n_comp)
+
+with phase("umap"):
     rsc.tl.umap(adata)
 
 with phase("louvain"):
