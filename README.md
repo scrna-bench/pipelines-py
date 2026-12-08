@@ -1,18 +1,17 @@
 # Methods in python
 
-Python pipelines for the scRNA pipelines benchmark, one omnibenchmark (api 0.8)
-entrypoint per pipeline:
+Python pipelines for the scRNA pipelines benchmark, one omnibenchmark entrypoint per pipeline:
 
-| entrypoint | script | environment(s) |
-|---|---|---|
-| `scanpy` | `pipelines/run_scanpy.py` | `envs/scanpy` |
-| `rapids` | `pipelines/run_rapids.py` | `envs/rsc-0.13`, `envs/rsc-0.14` (GPU, CUDA 12) |
-| `brisc` | `pipelines/run_brisc.py` | `envs/brisc` (no Louvain: that column is NA) |
+| entrypoint | script                    | environment(s)                                  |
+| ---------- | ------------------------- | ----------------------------------------------- |
+| `scanpy`   | `pipelines/run_scanpy.py` | `envs/scanpy`                                   |
+| `rapids`   | `pipelines/run_rapids.py` | `envs/rsc-0.13`, `envs/rsc-0.14` (GPU, CUDA 12) |
+| `brisc`    | `pipelines/run_brisc.py`  | `envs/brisc` (no Louvain: that column is NA)    |
 
-Shared code lives in `src/`: argument parsing (`cli.py`), inputs (`data.py`),
-the resolution search (`search.py`), output writers (`writers.py`) and phase
-timings (`timing.py`), which are recorded as [obkit](https://github.com/omnibenchmark/obkit)
-events in `obkit-events.jsonl`.
+Shared code lives in `src/`: argument parsing (`arguments.py`, with
+[obkit](https://github.com/omnibenchmark/obkit)'s `obkit.cli`), inputs
+(`data.py`), the resolution search (`search.py`) and output writers
+(`writers.py`).
 
 ## Environments
 
