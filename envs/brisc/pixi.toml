@@ -1,15 +1,13 @@
 # brisc pipeline (CPU).
 [workspace]
 name = "pipelines-py-brisc"
-channels = ["conda-forge"]
+channels = ["conda-forge", "https://prefix.dev/almost-conductor"]
 platforms = ["linux-64"]
 
 [dependencies]
+obkit = { version = "==0.2.0", channel = "https://prefix.dev/almost-conductor" }
 python = "3.12.*"
 brisc = "0.2.6.*"
 polars = "==2.1.0"
 pandas = "*"
 numpy = "*"
-
-[pypi-dependencies]
-obkit = "==0.0.4"

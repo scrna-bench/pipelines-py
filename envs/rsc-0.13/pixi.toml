@@ -3,13 +3,14 @@
 # pinned to the same versions as envs/scanpy.
 [workspace]
 name = "pipelines-py-rsc-0.13"
-channels = ["rapidsai", "conda-forge"]
+channels = ["rapidsai", "conda-forge", "https://prefix.dev/almost-conductor"]
 platforms = ["linux-64"]
 
 [system-requirements]
 cuda = "12"
 
 [dependencies]
+obkit = { version = "==0.2.0", channel = "https://prefix.dev/almost-conductor" }
 python = "3.12.*"
 cuda-version = "12.*"
 cudf = "26.02.*"
@@ -34,4 +35,3 @@ docrep = "*"
 
 [pypi-dependencies]
 rapids-singlecell = "==0.13.5"
-obkit = "==0.0.4"

@@ -10,8 +10,7 @@ environments:
   default:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
-    indexes:
-    - https://pypi.org/simple
+    - url: https://prefix.dev/almost-conductor/
     packages:
       linux-64:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-8_kmp_llvm.conda
@@ -386,7 +385,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zarr-3.4.2-pyhc364b38_0.conda
-      - pypi: https://files.pythonhosted.org/packages/fb/20/3647ca211c7e6050e0a365d4fc4b260e2aa069688730e55ddff4f9ce583d/obkit-0.0.4-py3-none-any.whl
+      - conda: https://prefix.dev/almost-conductor/noarch/obkit-0.2.0-pyh4616a5c_0.conda
 packages:
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-8_kmp_llvm.conda
   build_number: 8
@@ -6387,11 +6386,13 @@ packages:
   run_exports: {}
   size: 567575
   timestamp: 1793141208083
-- pypi: https://files.pythonhosted.org/packages/fb/20/3647ca211c7e6050e0a365d4fc4b260e2aa069688730e55ddff4f9ce583d/obkit-0.0.4-py3-none-any.whl
-  name: obkit
-  version: 0.0.4
-  sha256: 4da0123e2cd1982afef51c7d36c56e21209326a60fe7943b8492cf6b3c624caa
-  requires_dist:
-  - pytest>=7 ; extra == 'dev'
-  - ruff>=0.6 ; extra == 'dev'
-  requires_python: '>=3.9'
+- conda: https://prefix.dev/almost-conductor/noarch/obkit-0.2.0-pyh4616a5c_0.conda
+  sha256: 324b737d168a05ee22331c5d73f6745f6aa34b12b87022259d58d428f82abd80
+  md5: 9784bca696dfc21a547bed58db3abfa6
+  depends:
+  - python >=3.11
+  - python
+  license: MIT
+  run_exports: {}
+  size: 16451
+  timestamp: 1796741652549

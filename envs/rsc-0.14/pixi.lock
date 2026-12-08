@@ -13,6 +13,7 @@ environments:
     channels:
     - url: https://conda.anaconda.org/rapidsai/
     - url: https://conda.anaconda.org/conda-forge/
+    - url: https://prefix.dev/almost-conductor/
     indexes:
     - https://pypi.org/simple
     packages:
@@ -312,8 +313,8 @@ environments:
       - conda: https://conda.anaconda.org/rapidsai/noarch/dask-cudf-26.02.01-cuda12_260205_5b9658c4.conda
       - conda: https://conda.anaconda.org/rapidsai/noarch/distributed-ucxx-0.48.00-260204_bb8b93e1_h687f018.conda
       - conda: https://conda.anaconda.org/rapidsai/noarch/rapids-dask-dependency-26.02.00-260204_5b7780c0.conda
+      - conda: https://prefix.dev/almost-conductor/noarch/obkit-0.2.0-pyh4616a5c_0.conda
       - pypi: https://files.pythonhosted.org/packages/b1/f1/9efb1a2c0436618a1f4cc96a04ea215191ca23484ca85e6228b05815b63d/rapids_singlecell-0.14.1-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/fb/20/3647ca211c7e6050e0a365d4fc4b260e2aa069688730e55ddff4f9ce583d/obkit-0.0.4-py3-none-any.whl
 packages:
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
   build_number: 20
@@ -5191,6 +5192,16 @@ packages:
   run_exports: {}
   size: 15391
   timestamp: 1770221571236
+- conda: https://prefix.dev/almost-conductor/noarch/obkit-0.2.0-pyh4616a5c_0.conda
+  sha256: 324b737d168a05ee22331c5d73f6745f6aa34b12b87022259d58d428f82abd80
+  md5: 9784bca696dfc21a547bed58db3abfa6
+  depends:
+  - python >=3.11
+  - python
+  license: MIT
+  run_exports: {}
+  size: 16451
+  timestamp: 1796741652549
 - pypi: https://files.pythonhosted.org/packages/b1/f1/9efb1a2c0436618a1f4cc96a04ea215191ca23484ca85e6228b05815b63d/rapids_singlecell-0.14.1-py3-none-any.whl
   name: rapids-singlecell
   version: 0.14.1
@@ -5256,11 +5267,3 @@ packages:
   - pytest-timeout ; extra == 'test-minimal'
   - scanpy>=1.10.0 ; extra == 'test-minimal'
   requires_python: '>=3.12,<3.14'
-- pypi: https://files.pythonhosted.org/packages/fb/20/3647ca211c7e6050e0a365d4fc4b260e2aa069688730e55ddff4f9ce583d/obkit-0.0.4-py3-none-any.whl
-  name: obkit
-  version: 0.0.4
-  sha256: 4da0123e2cd1982afef51c7d36c56e21209326a60fe7943b8492cf6b3c624caa
-  requires_dist:
-  - pytest>=7 ; extra == 'dev'
-  - ruff>=0.6 ; extra == 'dev'
-  requires_python: '>=3.9'
