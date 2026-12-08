@@ -2,6 +2,8 @@
 # Source: https://github.com/SpatialHackathon/SACCELERATOR
 # Original code licensed under MIT-0
 
+from obkit.logger import phase
+
 
 def binary_search(
     adata,
@@ -61,7 +63,8 @@ def binary_search(
     def do_clustering(res):
         nonlocal num_runs
         num_runs += 1
-        cluster_fn(adata, resolution=res)
+        with phase(f"{method}_run"):
+            cluster_fn(adata, resolution=res)
         y = adata.obs[[method]].astype(int)
         n_clust = y[method].nunique()
         return y, n_clust
